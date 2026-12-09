@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vocabulario de Redes Sociales — Estudio Interactivo</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --accent: #7c3aed;
+      --accent-soft: #f5f3ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #ffffff;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    .stats-pill-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .dot.rojo { background: #f43f5e; }
+    .dot.amarillo { background: #f59e0b; }
+    .dot.verde { background: #10b981; }
+    .dot.none { background: #94a3b8; }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .nav-btn {
+      flex: 1 1 auto;
+      min-width: 140px;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-right: 4px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .chip:hover {
+      border-color: #cbd5e1;
+      color: var(--text);
+    }
+
+    .chip.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* Views */
+    .view {
+      display: none;
+    }
+    .view.active {
+      display: block;
+    }
+
+    /* Word Navigator Header */
+    .study-topbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .word-title-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .word-heading {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge.adjetivo { background: #e0e7ff; color: #3730a3; }
+    .badge.sustantivo { background: #dcfce7; color: #166534; }
+    .badge.verbo { background: #fef3c7; color: #92400e; }
+    .badge.new-word { background: #fae8ff; color: #86198f; }
+
+    .btn-icon {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-icon:hover {
+      background: #e2e8f0;
+    }
+
+    .semaforo-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sem-btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s ease;
+    }
+
+    .sem-btn.rojo.selected { background: var(--rose-soft); border-color: var(--rose); color: #be123c; }
+    .sem-btn.amarillo.selected { background: var(--amber-soft); border-color: var(--amber); color: #b45309; }
+    .sem-btn.verde.selected { background: var(--emerald-soft); border-color: var(--emerald); color: #047857; }
+
+    /* Sub-toolbar */
+    .sub-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 3 Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .flip-card {
+      background: transparent;
+      height: 270px;
+      perspective: 1000px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-type-1 { color: var(--primary); }
+    .card-type-2 { color: var(--accent); }
+    .card-type-3 { color: var(--emerald); }
+
+    .card-body {
+      font-size: 1.12rem;
+      font-weight: 600;
+      text-align: center;
+      color: var(--text);
+      padding: 8px 4px;
+      overflow-y: auto;
+    }
+
+    .card-body mark {
+      background: #fef08a;
+      color: #854d0e;
+      padding: 1px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+
+    .card-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Navigation Footer */
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .pager-info {
+      font-weight: 700;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Single Big Card for Mezcla Total (81) */
+    .single-card-wrap {
+      max-width: 640px;
+      margin: 0 auto 20px;
+    }
+
+    .single-card-wrap .flip-card {
+      height: 310px;
+    }
+
+    .single-card-wrap .card-body {
+      font-size: 1.32rem;
+    }
+
+    /* Word List Table/Grid */
+    .list-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .list-word {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .list-en {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .list-def {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .list-sent {
+      font-size: 0.86rem;
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 8px;
+      color: var(--text);
+    }
+
+    /* Quiz View */
+    .quiz-box {
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .quiz-prompt {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 14px 0 18px;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 600px) {
+      .quiz-options {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .quiz-opt {
+      padding: 13px 16px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: #065f46;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: #9f1239;
+    }
+
+    .quiz-feedback {
+      margin-top: 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      min-height: 24px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Vocabulario: Redes Sociales</h1>
+        <p>27 palabras &bull; 3 tarjetas por palabra (81 tarjetas en total)</p>
+      </div>
+      <div class="stats-pill-group" id="statsPills"></div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="nav-tabs" aria-label="Modos de estudio">
+      <button type="button" class="nav-btn active" data-view="wordView">Por Palabra (27)</button>
+      <button type="button" class="nav-btn" data-view="mixView">Mezcla Total (81)</button>
+      <button type="button" class="nav-btn" data-view="listView">Lista Completa</button>
+      <button type="button" class="nav-btn" data-view="quizView">Pr&aacute;ctica R&aacute;pida</button>
+    </nav>
+
+    <!-- Shared Filters -->
+    <div class="filter-bar">
+      <div class="filter-group" id="catFilters">
+        <span class="filter-label">Categor&iacute;a:</span>
+        <button type="button" class="chip active" data-cat="all">Todas (27)</button>
+        <button type="button" class="chip" data-cat="adjetivo">Adjetivos (9)</button>
+        <button type="button" class="chip" data-cat="sustantivo">Sustantivos (9)</button>
+        <button type="button" class="chip" data-cat="verbo">Verbos (9)</button>
+      </div>
+
+      <div class="filter-group" id="semFilters">
+        <span class="filter-label">Sem&aacute;foro:</span>
+        <button type="button" class="chip active" data-sem="all">Todos</button>
+        <button type="button" class="chip" data-sem="rojo"><span class="dot rojo"></span> Rojo</button>
+        <button type="button" class="chip" data-sem="amarillo"><span class="dot amarillo"></span> Amarillo</button>
+        <button type="button" class="chip" data-sem="verde"><span class="dot verde"></span> Verde</button>
+      </div>
+    </div>
+
+    <!-- VIEW 1: POR PALABRA (27) -->
+    <section id="wordView" class="view active">
+      <div id="wordViewContent">
+        <div class="study-topbar">
+          <div class="word-title-box">
+            <span class="word-heading" id="wTitle">aut&eacute;ntico</span>
+            <span class="badge adjetivo" id="wPos">adjetivo</span>
+            <span class="badge new-word" id="wExtraBadge" style="display:none;">&#9733; Palabra a&ntilde;adida</span>
+            <button type="button" class="btn-icon" id="speakWordBtn" title="Escuchar pronunciaci&oacute;n">&#128266; Escuchar</button>
+          </div>
+
+          <div class="semaforo-controls">
+            <span class="filter-label">Mi nivel:</span>
+            <button type="button" class="sem-btn rojo" data-set-sem="rojo"><span class="dot rojo"></span> Rojo</button>
+            <button type="button" class="sem-btn amarillo" data-set-sem="amarillo"><span class="dot amarillo"></span> Amarillo</button>
+            <button type="button" class="sem-btn verde" data-set-sem="verde"><span class="dot verde"></span> Verde</button>
+          </div>
+        </div>
+
+        <div class="sub-controls">
+          <div class="toggle-group">
+            <button type="button" class="btn-icon" id="toggleClozeBtn">&#128065; Ocultar palabra en oraci&oacute;n</button>
+            <button type="button" class="btn-icon" id="swapDirBtn">&#8644; Direcci&oacute;n: ES &rarr; EN</button>
+          </div>
+          <div class="toggle-group">
+            <button type="button" class="btn-icon" id="flipAllBtn">&#128260; Voltear las 3</button>
+            <button type="button" class="btn-icon" id="shuffleWordsBtn">&#128256; Mezclar palabras</button>
+          </div>
+        </div>
+
+        <div class="cards-grid" id="threeCardsGrid">
+          <!-- Card 1: Sentence -->
+          <div class="flip-card" data-card-idx="0">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="card-header card-type-1">
+                  <span>1 &middot; En Contexto</span>
+                  <button type="button" class="btn-icon speak-sent-btn" style="padding:3px 8px;font-size:0.75rem;">&#128266;</button>
+                </div>
+                <div class="card-body" id="c1Front"></div>
+                <div class="card-footer">Haz clic para ver la traducci&oacute;n</div>
+              </div>
+              <div class="flip-back">
+                <div class="card-header card-type-1">
+                  <span>1 &middot; Oraci&oacute;n en Ingl&eacute;s</span>
+                  <span>EN</span>
+                </div>
+                <div class="card-body" id="c1Back"></div>
+                <div class="card-footer">Haz clic para volver</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: ES / EN Translation -->
+          <div class="flip-card" data-card-idx="1">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="card-header card-type-2">
+                  <span>2 &middot; Traducci&oacute;n ES / EN</span>
+                  <span id="c2FrontLang">ES</span>
+                </div>
+                <div class="card-body" id="c2Front"></div>
+                <div class="card-footer">Haz clic para traducir</div>
+              </div>
+              <div class="flip-back">
+                <div class="card-header card-type-2">
+                  <span>2 &middot; Traducci&oacute;n ES / EN</span>
+                  <span id="c2BackLang">EN</span>
+                </div>
+                <div class="card-body" id="c2Back"></div>
+                <div class="card-footer">Haz clic para volver</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: ES -> ES Definition -->
+          <div class="flip-card" data-card-idx="2">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="card-header card-type-3">
+                  <span>3 &middot; Definici&oacute;n (ES &rarr; ES)</span>
+                  <span>ES</span>
+                </div>
+                <div class="card-body" id="c3Front"></div>
+                <div class="card-footer">Haz clic para ver definici&oacute;n</div>
+              </div>
+              <div class="flip-back">
+                <div class="card-header card-type-3">
+                  <span>3 &middot; Significado en Espa&ntilde;ol</span>
+                  <span>ES</span>
+                </div>
+                <div class="card-body" id="c3Back"></div>
+                <div class="card-footer">Haz clic para volver</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pager">
+          <button type="button" class="btn-primary" id="prevWordBtn">&larr; Anterior</button>
+          <span class="pager-info" id="wordCounter">Palabra 1 de 27</span>
+          <button type="button" class="btn-primary" id="nextWordBtn">Siguiente &rarr;</button>
+        </div>
+      </div>
+
+      <div id="wordEmptyState" class="empty-state" style="display:none;">
+        <h3>No hay palabras en este filtro</h3>
+        <p style="margin-top:6px;">Cambia el filtro de Categor&iacute;a o Sem&aacute;foro arriba para ver tus tarjetas.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MEZCLA TOTAL (81) -->
+    <section id="mixView" class="view">
+      <div id="mixViewContent">
+        <div class="sub-controls">
+          <div class="filter-group" id="mixTypeFilters">
+            <span class="filter-label">Tipo de tarjeta:</span>
+            <button type="button" class="chip active" data-mtype="all">Todas (3 tipos)</button>
+            <button type="button" class="chip" data-mtype="sentence">1 &middot; Contexto</button>
+            <button type="button" class="chip" data-mtype="translation">2 &middot; Traducci&oacute;n</button>
+            <button type="button" class="chip" data-mtype="definition">3 &middot; Definici&oacute;n</button>
+          </div>
+          <div class="toggle-group">
+            <button type="button" class="btn-icon" id="mixShuffleBtn">&#128256; Barajar cartas</button>
+            <button type="button" class="btn-icon" id="mixOrderBtn">&#128290; Ordenar 1&ndash;81</button>
+          </div>
+        </div>
+
+        <div class="single-card-wrap">
+          <div class="flip-card" id="mixFlipCard">
+            <div class="flip-card-inner">
+              <div class="flip-front">
+                <div class="card-header" id="mixFrontHeader">
+                  <span id="mixTypeLabel">1 &middot; En Contexto</span>
+                  <button type="button" class="btn-icon" id="mixSpeakBtn" style="padding:3px 8px;font-size:0.75rem;">&#128266;</button>
+                </div>
+                <div class="card-body" id="mixFrontBody"></div>
+                <div class="card-footer" id="mixFrontFooter">Haz clic para voltear</div>
+              </div>
+              <div class="flip-back">
+                <div class="card-header" id="mixBackHeader">
+                  <span id="mixBackLabel">Respuesta</span>
+                  <span id="mixWordBadge"></span>
+                </div>
+                <div class="card-body" id="mixBackBody"></div>
+                <div class="card-footer">
+                  <div class="semaforo-controls" style="justify-content:center;">
+                    <span class="filter-label">Marcar palabra:</span>
+                    <button type="button" class="sem-btn rojo" data-mix-sem="rojo"><span class="dot rojo"></span> Rojo</button>
+                    <button type="button" class="sem-btn amarillo" data-mix-sem="amarillo"><span class="dot amarillo"></span> Amarillo</button>
+                    <button type="button" class="sem-btn verde" data-mix-sem="verde"><span class="dot verde"></span> Verde</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pager">
+          <button type="button" class="btn-primary" id="prevMixBtn">&larr; Anterior</button>
+          <span class="pager-info" id="mixCounter">Tarjeta 1 de 81</span>
+          <button type="button" class="btn-primary" id="nextMixBtn">Siguiente &rarr;</button>
+        </div>
+      </div>
+
+      <div id="mixEmptyState" class="empty-state" style="display:none;">
+        <h3>No hay tarjetas en este filtro</h3>
+        <p style="margin-top:6px;">Ajusta los filtros de Categor&iacute;a, Sem&aacute;foro o Tipo de tarjeta.</p>
+      </div>
+    </section>
+
+    <!-- VIEW 3: LISTA COMPLETA -->
+    <section id="listView" class="view">
+      <div class="list-grid" id="fullListGrid"></div>
+    </section>
+
+    <!-- VIEW 4: PRACTICA RAPIDA -->
+    <section id="quizView" class="view">
+      <div class="quiz-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span class="badge ver-badge" style="background:#eff6ff;color:#1d4ed8;" id="quizTypeTag">Definici&oacute;n ES &rarr; ES</span>
+          <span style="font-weight:800;color:var(--text-muted);font-size:0.9rem;" id="quizScore">Aciertos: 0 / 0</span>
+        </div>
+        <div class="quiz-prompt" id="quizPrompt">Cargando pregunta...</div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <div style="margin-top:16px;text-align:right;">
+          <button type="button" class="btn-primary" id="nextQuizBtn">Siguiente pregunta &rarr;</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const VOCAB_DATA = [
+      // ADJETIVOS (9)
+      {
+        id: "autentico",
+        word: "aut\u00e9ntico",
+        pos: "adjetivo",
+        en: "authentic / genuine",
+        def: "Que es verdadero, real y sincero; que no es falso ni una copia.",
+        sentenceEs: "Cuando una persona crea una imagen falsa de su vida en l\u00ednea, su perfil no es aut\u00e9ntico.",
+        highlight: "aut\u00e9ntico",
+        sentenceEn: "When a person creates a fake image of their life online, their profile is not authentic."
+      },
+      {
+        id: "vulnerable",
+        word: "vulnerable",
+        pos: "adjetivo",
+        en: "vulnerable / exposed",
+        def: "Que puede recibir da\u00f1o f\u00edsico o emocional f\u00e1cilmente; desprotegido.",
+        sentenceEs: "Compartir demasiada informaci\u00f3n personal en internet te puede hacer sentir m\u00e1s vulnerable.",
+        highlight: "vulnerable",
+        sentenceEn: "Sharing too much personal information on the internet can make you feel more vulnerable."
+      },
+      {
+        id: "sensible",
+        word: "sensible",
+        pos: "adjetivo",
+        en: "sensitive",
+        def: "Que siente emociones con facilidad o que requiere mucho cuidado y discreci\u00f3n.",
+        sentenceEs: "Debes proteger tus datos sensibles, como tu direcci\u00f3n o n\u00famero de tel\u00e9fono.",
+        highlight: "sensibles",
+        sentenceEn: "You must protect your sensitive data, such as your address or phone number."
+      },
+      {
+        id: "util",
+        word: "\u00fatil",
+        pos: "adjetivo",
+        en: "useful / helpful",
+        def: "Que sirve para algo o produce un buen resultado o ayuda.",
+        sentenceEs: "Seguir cuentas educativas en redes sociales es muy \u00fatil para practicar espa\u00f1ol.",
+        highlight: "\u00fatil",
+        sentenceEn: "Following educational accounts on social media is very useful for practicing Spanish."
+      },
+      {
+        id: "adictivo",
+        word: "adictivo",
+        pos: "adjetivo",
+        en: "addictive",
+        def: "Que crea un h\u00e1bito muy fuerte y dif\u00edcil de dejar.",
+        sentenceEs: "Algunos juegos y videos cortos en l\u00ednea son tan entretenidos que pueden volverse adictivos.",
+        highlight: "adictivos",
+        sentenceEn: "Some online games and short videos are so entertaining that they can become addictive."
+      },
+      {
+        id: "abrumador",
+        word: "abrumador",
+        pos: "adjetivo",
+        en: "overwhelming",
+        def: "Cuando algo se siente 'too much'; hay demasiado y causa estr\u00e9s o cansancio.",
+        sentenceEs: "Recibir cientos de notificaciones cada hora puede ser completamente abrumador.",
+        highlight: "abrumador",
+        sentenceEn: "Receiving hundreds of notifications every hour can be completely overwhelming."
+      },
+      {
+        id: "seguro",
+        word: "seguro",
+        pos: "adjetivo",
+        en: "safe / secure",
+        def: "Libre de peligro, da\u00f1o o riesgo; bien protegido.",
+        sentenceEs: "Compartir tu contrase\u00f1a con otras personas no es seguro para tu privacidad.",
+        highlight: "seguro",
+        sentenceEn: "Sharing your password with other people is not safe for your privacy."
+      },
+      {
+        id: "peligroso",
+        word: "peligroso",
+        pos: "adjetivo",
+        en: "dangerous",
+        def: "Que tiene riesgo o puede causar un da\u00f1o grave.",
+        sentenceEs: "Un reto viral donde los estudiantes hacen actividades arriesgadas puede ser muy peligroso.",
+        highlight: "peligroso",
+        sentenceEn: "A viral challenge where students do risky activities can be very dangerous."
+      },
+      {
+        id: "toxico",
+        word: "t\u00f3xico",
+        pos: "adjetivo",
+        en: "toxic",
+        def: "Muy da\u00f1ino o negativo para la salud emocional o la convivencia.",
+        sentenceEs: "Cuando un creador comparte insultos y mensajes negativos, su contenido es t\u00f3xico.",
+        highlight: "t\u00f3xico",
+        sentenceEn: "When a creator shares insults and negative messages, their content is toxic."
+      },
+
+      // SUSTANTIVOS (9)
+      {
+        id: "tendencia",
+        word: "la tendencia",
+        pos: "sustantivo",
+        en: "trend",
+        def: "Una idea, estilo o actividad que muchas personas hacen o siguen en un momento.",
+        sentenceEs: "Muchas personas siguen este baile viral en redes sociales; es una nueva tendencia.",
+        highlight: "tendencia",
+        sentenceEn: "Many people follow this viral dance on social media; it is a new trend."
+      },
+      {
+        id: "comportamiento",
+        word: "el comportamiento",
+        pos: "sustantivo",
+        en: "behavior",
+        def: "La manera en que una persona act\u00faa o reacciona ante los dem\u00e1s.",
+        sentenceEs: "Tu comportamiento en l\u00ednea siempre debe reflejar respeto hacia los dem\u00e1s.",
+        highlight: "comportamiento",
+        sentenceEn: "Your behavior online should always reflect respect toward others."
+      },
+      {
+        id: "publicacion",
+        word: "la publicaci\u00f3n",
+        pos: "sustantivo",
+        en: "post (social media post)",
+        def: "Foto, video o texto que alguien comparte en una red social.",
+        sentenceEs: "Una publicaci\u00f3n que recibe muchos comentarios puede volverse popular r\u00e1pidamente.",
+        highlight: "publicaci\u00f3n",
+        sentenceEn: "A post that receives many comments can become popular quickly."
+      },
+      {
+        id: "seguidor",
+        word: "el seguidor",
+        pos: "sustantivo",
+        en: "follower",
+        def: "Persona que se suscribe o sigue una cuenta para ver sus publicaciones.",
+        sentenceEs: "Cuando sigues una cuenta nueva en Instagram, te conviertes en un seguidor de esa persona.",
+        highlight: "seguidor",
+        sentenceEn: "When you follow a new account on Instagram, you become a follower of that person."
+      },
+      {
+        id: "privacidad",
+        word: "la privacidad",
+        pos: "sustantivo",
+        en: "privacy",
+        def: "Lo que haces para proteger tu informaci\u00f3n y tu vida personal.",
+        sentenceEs: "Debes revisar la configuraci\u00f3n de privacidad para decidir qui\u00e9n puede ver tus fotos.",
+        highlight: "privacidad",
+        sentenceEn: "You should check your privacy settings to decide who can see your photos."
+      },
+      {
+        id: "datos_personales",
+        word: "los datos personales",
+        pos: "sustantivo",
+        en: "personal data / personal information",
+        def: "Informaci\u00f3n importante como tu nombre, direcci\u00f3n, n\u00famero de tel\u00e9fono, etc.",
+        sentenceEs: "Nunca publiques tus datos personales en comentarios p\u00fablicos de internet.",
+        highlight: "datos personales",
+        sentenceEn: "Never post your personal data in public comments on the internet."
+      },
+      {
+        id: "perfil",
+        word: "el perfil",
+        pos: "sustantivo",
+        en: "profile",
+        def: "Espacio donde compartes tu informaci\u00f3n en una red social (foto, bio, usuario).",
+        sentenceEs: "Ella actualiz\u00f3 la foto y la biograf\u00eda de su perfil en la red social.",
+        highlight: "perfil",
+        sentenceEn: "She updated the photo and biography of her profile on the social network."
+      },
+      {
+        id: "riesgo",
+        word: "el riesgo",
+        pos: "sustantivo",
+        en: "risk",
+        def: "Posibilidad de que ocurra algo malo o de sufrir un da\u00f1o o problema.",
+        sentenceEs: "Aceptar solicitudes de desconocidos aumenta el riesgo de sufrir estafas en l\u00ednea.",
+        highlight: "riesgo",
+        sentenceEn: "Accepting requests from strangers increases the risk of suffering online scams."
+      },
+      {
+        id: "beneficio",
+        word: "el beneficio",
+        pos: "sustantivo",
+        en: "benefit",
+        def: "Bien, ventaja o ayuda que se obtiene de algo.",
+        sentenceEs: "Ayudar a otros a denunciar contenido da\u00f1ino es un gran beneficio para la comunidad.",
+        highlight: "beneficio",
+        sentenceEn: "Helping others report harmful content is a great benefit for the community."
+      },
+
+      // VERBOS (9 - including engañar & manipular)
+      {
+        id: "persuadir",
+        word: "persuadir",
+        pos: "verbo",
+        en: "to persuade / to convince",
+        def: "Convencer a alguien con razones o argumentos para que haga o crea algo.",
+        sentenceEs: "La influencer quiere persuadir a sus seguidores para que compren el producto.",
+        highlight: "persuadir",
+        sentenceEn: "The influencer wants to persuade her followers to buy the product."
+      },
+      {
+        id: "aprovechar",
+        word: "aprovechar",
+        pos: "verbo",
+        en: "to take advantage of / to make the most of",
+        def: "Usar bien una oportunidad o sacar ventaja de una situaci\u00f3n o persona.",
+        sentenceEs: "Algunas compa\u00f1\u00edas intentan aprovechar la atenci\u00f3n de los usuarios para vender m\u00e1s.",
+        highlight: "aprovechar",
+        sentenceEn: "Some companies try to take advantage of users' attention to sell more."
+      },
+      {
+        id: "manipular",
+        word: "manipular",
+        pos: "verbo",
+        en: "to manipulate",
+        extra: true,
+        def: "Cambiar o controlar a alguien o algo de forma injusta para beneficio propio.",
+        sentenceEs: "Algunos anuncios usan emociones fuertes para manipular la opini\u00f3n del p\u00fablico.",
+        highlight: "manipular",
+        sentenceEn: "Some ads use strong emotions to manipulate public opinion."
+      },
+      {
+        id: "exacerbar",
+        word: "exacerbar",
+        pos: "verbo",
+        en: "to exacerbate / to make worse",
+        def: "Hacer que un problema, conflicto o sentimiento negativo sea mucho peor.",
+        sentenceEs: "Publicar un rumor sin pensar puede exacerbar la situaci\u00f3n en la escuela.",
+        highlight: "exacerbar",
+        sentenceEn: "Posting a rumor without thinking can exacerbate the situation at school."
+      },
+      {
+        id: "etiquetar",
+        word: "etiquetar",
+        pos: "verbo",
+        en: "to tag",
+        def: "Identificar o enlazar el nombre de una persona en una foto o publicaci\u00f3n.",
+        sentenceEs: "Cuando subes una foto grupal, puedes etiquetar a tus amigos en la imagen.",
+        highlight: "etiquetar",
+        sentenceEn: "When you upload a group photo, you can tag your friends in the image."
+      },
+      {
+        id: "seguir",
+        word: "seguir",
+        pos: "verbo",
+        en: "to follow",
+        def: "Suscribirse a la cuenta de alguien en una red social para ver lo que publica.",
+        sentenceEs: "Me gusta mucho ese artista y decid\u00ed seguir su cuenta oficial.",
+        highlight: "seguir",
+        sentenceEn: "I really like that artist and decided to follow their official account."
+      },
+      {
+        id: "evitar",
+        word: "evitar",
+        pos: "verbo",
+        en: "to avoid",
+        def: "Impedir que ocurra algo desagradable o mantenerse lejos de un peligro.",
+        sentenceEs: "Para evitar problemas, no respondas a comentarios agresivos en redes sociales.",
+        highlight: "evitar",
+        sentenceEn: "To avoid problems, do not reply to aggressive comments on social media."
+      },
+      {
+        id: "enganar",
+        word: "enga\u00f1ar",
+        pos: "verbo",
+        en: "to deceive / to trick / to fool",
+        extra: true,
+        def: "Hacer creer a alguien algo que es falso o mentira.",
+        sentenceEs: "Las noticias falsas buscan enga\u00f1ar a las personas con titulares exagerados.",
+        highlight: "enga\u00f1ar",
+        sentenceEn: "Fake news tries to deceive people with exaggerated headlines."
+      },
+      {
+        id: "influir",
+        word: "influir",
+        pos: "verbo",
+        en: "to influence",
+        def: "Tener efecto sobre las decisiones, ideas o acciones de otras personas.",
+        sentenceEs: "Los creadores de contenido pueden influir mucho en los gustos de los j\u00f3venes.",
+        highlight: "influir",
+        sentenceEn: "Content creators can greatly influence the tastes of young people."
+      }
+    ];
+
+    // State
+    let semaforo = {};
+    try {
+      semaforo = JSON.parse(localStorage.getItem("vocab_redes_semaforo_v1") || "{}");
+    } catch (e) {
+      semaforo = {};
+    }
+
+    let state = {
+      view: "wordView",
+      catFilter: "all",
+      semFilter: "all",
+      wordIndex: 0,
+      wordOrder: VOCAB_DATA.map((_, i) => i),
+      clozeMode: false,
+      enToEs: false,
+      mixTypeFilter: "all",
+      mixIndex: 0,
+      mixDeck: [],
+      quizCorrect: 0,
+      quizTotal: 0,
+      quizAnswered: false
+    };
+
+    function saveSemaforo() {
+      try {
+        localStorage.setItem("vocab_redes_semaforo_v1", JSON.stringify(semaforo));
+      } catch (e) {}
+    }
+
+    function speakSpanish(text) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "es-ES";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function getFilteredWords() {
+      return state.wordOrder
+        .map(idx => VOCAB_DATA[idx])
+        .filter(item => {
+          if (state.catFilter !== "all" && item.pos !== state.catFilter) return false;
+          const level = semaforo[item.id] || "none";
+          if (state.semFilter !== "all" && level !== state.semFilter) return false;
+          return true;
+        });
+    }
+
+    function formatSentence(item, cloze) {
+      const regex = new RegExp("(" + item.highlight.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "i");
+      if (cloze) {
+        return item.sentenceEs.replace(regex, "<mark>________</mark>");
+      }
+      return item.sentenceEs.replace(regex, "<mark>$1</mark>");
+    }
+
+    function updateStatsPills() {
+      let r = 0, a = 0, v = 0;
+      VOCAB_DATA.forEach(w => {
+        if (semaforo[w.id] === "rojo") r++;
+        else if (semaforo[w.id] === "amarillo") a++;
+        else if (semaforo[w.id] === "verde") v++;
+      });
+      document.getElementById("statsPills").innerHTML = `
+        <span class="stat-pill"><span class="dot rojo"></span> ${r}</span>
+        <span class="stat-pill"><span class="dot amarillo"></span> ${a}</span>
+        <span class="stat-pill"><span class="dot verde"></span> ${v}</span>
+      `;
+    }
+
+    function resetFlipCards() {
+      document.querySelectorAll("#threeCardsGrid .flip-card").forEach(c => c.classList.remove("flipped"));
+    }
+
+    function renderWordView() {
+      const list = getFilteredWords();
+      const contentEl = document.getElementById("wordViewContent");
+      const emptyEl = document.getElementById("wordEmptyState");
+
+      if (list.length === 0) {
+        contentEl.style.display = "none";
+        emptyEl.style.display = "block";
+        return;
+      }
+
+      contentEl.style.display = "block";
+      emptyEl.style.display = "none";
+
+      if (state.wordIndex >= list.length) state.wordIndex = 0;
+      if (state.wordIndex < 0) state.wordIndex = list.length - 1;
+
+      const item = list[state.wordIndex];
+      resetFlipCards();
+
+      document.getElementById("wTitle").textContent = item.word;
+      const posEl = document.getElementById("wPos");
+      posEl.textContent = item.pos;
+      posEl.className = "badge " + item.pos;
+
+      document.getElementById("wExtraBadge").style.display = item.extra ? "inline-block" : "none";
+
+      // Semaforo buttons
+      const curSem = semaforo[item.id] || "";
+      document.querySelectorAll("[data-set-sem]").forEach(btn => {
+        btn.classList.toggle("selected", btn.getAttribute("data-set-sem") === curSem);
+      });
+
+      // Card 1: Context
+      document.getElementById("c1Front").innerHTML = formatSentence(item, state.clozeMode);
+      document.getElementById("c1Back").textContent = item.sentenceEn;
+
+      // Card 2: ES / EN
+      if (!state.enToEs) {
+        document.getElementById("c2FrontLang").textContent = "ES";
+        document.getElementById("c2BackLang").textContent = "EN";
+        document.getElementById("c2Front").innerHTML = `<div style="font-size:1.45rem;font-weight:800;">${item.word}</div><div style="font-size:0.85rem;color:#64748b;margin-top:6px;">(${item.pos})</div>`;
+        document.getElementById("c2Back").innerHTML = `<div style="font-size:1.35rem;font-weight:800;color:#4f46e5;">${item.en}</div>`;
+      } else {
+        document.getElementById("c2FrontLang").textContent = "EN";
+        document.getElementById("c2BackLang").textContent = "ES";
+        document.getElementById("c2Front").innerHTML = `<div style="font-size:1.35rem;font-weight:800;">${item.en}</div><div style="font-size:0.85rem;color:#64748b;margin-top:6px;">(${item.pos})</div>`;
+        document.getElementById("c2Back").innerHTML = `<div style="font-size:1.45rem;font-weight:800;color:#4f46e5;">${item.word}</div>`;
+      }
+
+      // Card 3: ES -> ES Definition
+      document.getElementById("c3Front").innerHTML = `<div style="font-size:1.45rem;font-weight:800;">${item.word}</div><div style="font-size:0.82rem;color:#64748b;margin-top:6px;">&iquest;Qu&eacute; significa en espa&ntilde;ol?</div>`;
+      document.getElementById("c3Back").innerHTML = `<div style="font-size:1.05rem;line-height:1.45;">${item.def}</div>`;
+
+      document.getElementById("wordCounter").textContent = `Palabra ${state.wordIndex + 1} de ${list.length}`;
+    }
+
+    // Build 81-card intermixed deck
+    function buildMixDeck(shuffleIt) {
+      const filteredWords = getFilteredWords();
+      let cards = [];
+      filteredWords.forEach(item => {
+        if (state.mixTypeFilter === "all" || state.mixTypeFilter === "sentence") {
+          cards.push({
+            wordObj: item,
+            type: "sentence",
+            typeLabel: "1 \u00b7 En Contexto",
+            colorClass: "card-type-1",
+            frontHtml: formatSentence(item, false),
+            backHtml: `<div style="font-weight:800;color:#2563eb;margin-bottom:8px;">${item.word}</div><div>${item.sentenceEn}</div>`,
+            speakText: item.sentenceEs
+          });
+        }
+        if (state.mixTypeFilter === "all" || state.mixTypeFilter === "translation") {
+          cards.push({
+            wordObj: item,
+            type: "translation",
+            typeLabel: "2 \u00b7 Traducci\u00f3n ES / EN",
+            colorClass: "card-type-2",
+            frontHtml: `<div style="font-size:1.55rem;font-weight:800;">${item.word}</div><div style="font-size:0.85rem;color:#64748b;margin-top:6px;">(${item.pos})</div>`,
+            backHtml: `<div style="font-size:1.45rem;font-weight:800;color:#7c3aed;">${item.en}</div>`,
+            speakText: item.word
+          });
+        }
+        if (state.mixTypeFilter === "all" || state.mixTypeFilter === "definition") {
+          cards.push({
+            wordObj: item,
+            type: "definition",
+            typeLabel: "3 \u00b7 Definici\u00f3n (ES \u2192 ES)",
+            colorClass: "card-type-3",
+            frontHtml: `<div style="font-size:1.55rem;font-weight:800;">${item.word}</div><div style="font-size:0.85rem;color:#64748b;margin-top:6px;">Definici\u00f3n en espa\u00f1ol</div>`,
+            backHtml: `<div style="font-size:1.1rem;line-height:1.45;">${item.def}</div>`,
+            speakText: item.word
+          });
+        }
+      });
+
+      if (shuffleIt) {
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+      }
+      state.mixDeck = cards;
+      state.mixIndex = 0;
+    }
+
+    function renderMixView() {
+      const contentEl = document.getElementById("mixViewContent");
+      const emptyEl = document.getElementById("mixEmptyState");
+
+      if (state.mixDeck.length === 0) {
+        contentEl.style.display = "none";
+        emptyEl.style.display = "block";
+        return;
+      }
+
+      contentEl.style.display = "block";
+      emptyEl.style.display = "none";
+
+      if (state.mixIndex >= state.mixDeck.length) state.mixIndex = 0;
+      if (state.mixIndex < 0) state.mixIndex = state.mixDeck.length - 1;
+
+      const card = state.mixDeck[state.mixIndex];
+      const flipEl = document.getElementById("mixFlipCard");
+      flipEl.classList.remove("flipped");
+
+      const headerEl = document.getElementById("mixFrontHeader");
+      headerEl.className = "card-header " + card.colorClass;
+      document.getElementById("mixTypeLabel").textContent = card.typeLabel;
+      document.getElementById("mixFrontBody").innerHTML = card.frontHtml;
+
+      document.getElementById("mixBackHeader").className = "card-header " + card.colorClass;
+      document.getElementById("mixBackLabel").textContent = card.typeLabel;
+      document.getElementById("mixWordBadge").textContent = card.wordObj.pos.toUpperCase();
+      document.getElementById("mixBackBody").innerHTML = card.backHtml;
+
+      const curSem = semaforo[card.wordObj.id] || "";
+      document.querySelectorAll("[data-mix-sem]").forEach(btn => {
+        btn.classList.toggle("selected", btn.getAttribute("data-mix-sem") === curSem);
+      });
+
+      document.getElementById("mixCounter").textContent = `Tarjeta ${state.mixIndex + 1} de ${state.mixDeck.length}`;
+    }
+
+    function renderListView() {
+      const list = getFilteredWords();
+      const grid = document.getElementById("fullListGrid");
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;"><h3>No hay palabras en este filtro</h3></div>`;
+        return;
+      }
+      grid.innerHTML = list.map(item => {
+        const sem = semaforo[item.id] || "none";
+        return `
+          <div class="list-item">
+            <div class="list-item-top">
+              <div>
+                <span class="list-word">${item.word}</span>
+                ${item.extra ? '<span class="badge new-word" style="margin-left:4px;">&#9733;</span>' : ''}
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span class="dot ${sem}"></span>
+                <span class="badge ${item.pos}">${item.pos}</span>
+                <button type="button" class="btn-icon list-speak" data-word="${item.word}" style="padding:3px 8px;">&#128266;</button>
+              </div>
+            </div>
+            <div class="list-en">${item.en}</div>
+            <div class="list-def">${item.def}</div>
+            <div class="list-sent">${formatSentence(item, false)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Quiz View
+    function generateQuizQuestion() {
+      const pool = getFilteredWords().length >= 4 ? getFilteredWords() : VOCAB_DATA;
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      const distractors = VOCAB_DATA.filter(w => w.id !== target.id)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3);
+      const options = [target, ...distractors].sort(() => Math.random() - 0.5);
+
+      const mode = Math.floor(Math.random() * 3);
+      let tag = "", promptHtml = "";
+      if (mode === 0) {
+        tag = "Definici\u00f3n ES \u2192 ES";
+        promptHtml = `&iquest;Qu&eacute; palabra corresponde a esta definici&oacute;n?<br><span style="font-weight:500;color:#334155;font-size:1.05rem;">"${target.def}"</span>`;
+      } else if (mode === 1) {
+        tag = "Oraci\u00f3n en Contexto";
+        promptHtml = `Completa la oraci\u00f3n:<br><span style="font-weight:500;color:#334155;font-size:1.05rem;">${formatSentence(target, true)}</span>`;
+      } else {
+        tag = "Traducci\u00f3n EN \u2192 ES";
+        promptHtml = `&iquest;C&oacute;mo se dice <strong>"${target.en}"</strong> en espa\u00f1ol?`;
+      }
+
+      state.quizAnswered = false;
+      document.getElementById("quizTypeTag").textContent = tag;
+      document.getElementById("quizPrompt").innerHTML = promptHtml;
+      document.getElementById("quizFeedback").textContent = "";
+
+      const optContainer = document.getElementById("quizOptions");
+      optContainer.innerHTML = options.map(opt => `
+        <button type="button" class="quiz-opt" data-opt-id="${opt.id}">${opt.word}</button>
+      `).join("");
+
+      optContainer.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (state.quizAnswered) return;
+          state.quizAnswered = true;
+          state.quizTotal++;
+          const chosen = btn.getAttribute("data-opt-id");
+          if (chosen === target.id) {
+            state.quizCorrect++;
+            btn.classList.add("correct");
+            document.getElementById("quizFeedback").innerHTML = `<span style="color:#059669;">&#10003; &iexcl;Correcto! "${target.word}" = ${target.en}.</span>`;
+          } else {
+            btn.classList.add("wrong");
+            optContainer.querySelector(`[data-opt-id="${target.id}"]`).classList.add("correct");
+            document.getElementById("quizFeedback").innerHTML = `<span style="color:#e11d48;">&#10007; La respuesta correcta es <strong>${target.word}</strong> (${target.en}).</span>`;
+          }
+          document.getElementById("quizScore").textContent = `Aciertos: ${state.quizCorrect} / ${state.quizTotal}`;
+        });
+      });
+    }
+
+    function refreshAllViews() {
+      updateStatsPills();
+      renderWordView();
+      buildMixDeck(true);
+      renderMixView();
+      renderListView();
+    }
+
+    // Event Listeners
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const viewId = btn.getAttribute("data-view");
+        state.view = viewId;
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.getElementById(viewId).classList.add("active");
+        if (viewId === "quizView" && state.quizTotal === 0) {
+          generateQuizQuestion();
+        }
+      });
+    });
+
+    document.querySelectorAll("#catFilters .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#catFilters .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.catFilter = chip.getAttribute("data-cat");
+        state.wordIndex = 0;
+        refreshAllViews();
+      });
+    });
+
+    document.querySelectorAll("#semFilters .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#semFilters .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.semFilter = chip.getAttribute("data-sem");
+        state.wordIndex = 0;
+        refreshAllViews();
+      });
+    });
+
+    // Flip cards in Word View
+    document.querySelectorAll("#threeCardsGrid .flip-card").forEach(card => {
+      card.addEventListener("click", (e) => {
+        if (e.target.closest("button")) return;
+        card.classList.toggle("flipped");
+      });
+    });
+
+    document.getElementById("speakWordBtn").addEventListener("click", () => {
+      const list = getFilteredWords();
+      if (list[state.wordIndex]) speakSpanish(list[state.wordIndex].word);
+    });
+
+    document.querySelector(".speak-sent-btn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const list = getFilteredWords();
+      if (list[state.wordIndex]) speakSpanish(list[state.wordIndex].sentenceEs);
+    });
+
+    document.querySelectorAll("[data-set-sem]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const list = getFilteredWords();
+        const item = list[state.wordIndex];
+        if (!item) return;
+        const val = btn.getAttribute("data-set-sem");
+        if (semaforo[item.id] === val) delete semaforo[item.id];
+        else semaforo[item.id] = val;
+        saveSemaforo();
+        updateStatsPills();
+        renderWordView();
+        renderListView();
+      });
+    });
+
+    document.getElementById("toggleClozeBtn").addEventListener("click", (e) => {
+      state.clozeMode = !state.clozeMode;
+      e.currentTarget.innerHTML = state.clozeMode ? "&#128065; Mostrar palabra en oraci&oacute;n" : "&#128065; Ocultar palabra en oraci&oacute;n";
+      renderWordView();
+    });
+
+    document.getElementById("swapDirBtn").addEventListener("click", (e) => {
+      state.enToEs = !state.enToEs;
+      e.currentTarget.innerHTML = state.enToEs ? "&#8644; Direcci&oacute;n: EN &rarr; ES" : "&#8644; Direcci&oacute;n: ES &rarr; EN";
+      renderWordView();
+    });
+
+    document.getElementById("flipAllBtn").addEventListener("click", () => {
+      const cards = document.querySelectorAll("#threeCardsGrid .flip-card");
+      const anyUnflipped = Array.from(cards).some(c => !c.classList.contains("flipped"));
+      cards.forEach(c => c.classList.toggle("flipped", anyUnflipped));
+    });
+
+    document.getElementById("shuffleWordsBtn").addEventListener("click", () => {
+      for (let i = state.wordOrder.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.wordOrder[i], state.wordOrder[j]] = [state.wordOrder[j], state.wordOrder[i]];
+      }
+      state.wordIndex = 0;
+      renderWordView();
+    });
+
+    document.getElementById("prevWordBtn").addEventListener("click", () => {
+      state.wordIndex--;
+      renderWordView();
+    });
+
+    document.getElementById("nextWordBtn").addEventListener("click", () => {
+      state.wordIndex++;
+      renderWordView();
+    });
+
+    // Mix View Events
+    document.getElementById("mixFlipCard").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      e.currentTarget.classList.toggle("flipped");
+    });
+
+    document.getElementById("mixSpeakBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      const card = state.mixDeck[state.mixIndex];
+      if (card) speakSpanish(card.speakText);
+    });
+
+    document.querySelectorAll("[data-mix-sem]").forEach(btn => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const card = state.mixDeck[state.mixIndex];
+        if (!card) return;
+        const val = btn.getAttribute("data-mix-sem");
+        if (semaforo[card.wordObj.id] === val) delete semaforo[card.wordObj.id];
+        else semaforo[card.wordObj.id] = val;
+        saveSemaforo();
+        updateStatsPills();
+        document.querySelectorAll("[data-mix-sem]").forEach(b => {
+          b.classList.toggle("selected", b.getAttribute("data-mix-sem") === (semaforo[card.wordObj.id] || ""));
+        });
+      });
+    });
+
+    document.querySelectorAll("#mixTypeFilters .chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#mixTypeFilters .chip").forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        state.mixTypeFilter = chip.getAttribute("data-mtype");
+        buildMixDeck(true);
+        renderMixView();
+      });
+    });
+
+    document.getElementById("mixShuffleBtn").addEventListener("click", () => {
+      buildMixDeck(true);
+      renderMixView();
+    });
+
+    document.getElementById("mixOrderBtn").addEventListener("click", () => {
+      buildMixDeck(false);
+      renderMixView();
+    });
+
+    document.getElementById("prevMixBtn").addEventListener("click", () => {
+      state.mixIndex--;
+      renderMixView();
+    });
+
+    document.getElementById("nextMixBtn").addEventListener("click", () => {
+      state.mixIndex++;
+      renderMixView();
+    });
+
+    // Full List Audio Delegation
+    document.getElementById("fullListGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".list-speak");
+      if (btn) speakSpanish(btn.getAttribute("data-word"));
+    });
+
+    // Quiz Next
+    document.getElementById("nextQuizBtn").addEventListener("click", generateQuizQuestion);
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (state.view === "wordView") {
+        if (e.key === "ArrowRight") { state.wordIndex++; renderWordView(); }
+        if (e.key === "ArrowLeft") { state.wordIndex--; renderWordView(); }
+      } else if (state.view === "mixView") {
+        if (e.key === "ArrowRight") { state.mixIndex++; renderMixView(); }
+        if (e.key === "ArrowLeft") { state.mixIndex--; renderMixView(); }
+        if (e.key === " ") {
+          e.preventDefault();
+          document.getElementById("mixFlipCard").classList.toggle("flipped");
+        }
+      }
+    });
+
+    // Initialize
+    refreshAllViews();
+  </script>
+</body>
+</html>
